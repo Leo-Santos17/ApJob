@@ -33,23 +33,19 @@
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="name" class="form-label">Nome Completo *</label>
-                    <input type="text" class="form-control" id="name" name="name" 
-                           value="<?php echo htmlspecialchars($data['name'] ?? ''); ?>" required>
+                    <input type="text" class="form-control" id="name" name="name" required>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="email" class="form-label">Email *</label>
-                    <input type="email" class="form-control" id="email" name="email" 
-                           value="<?php echo htmlspecialchars($data['email'] ?? ''); ?>" required>
+                    <input type="email" class="form-control" id="email" name="email" required>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="phone" class="form-label">Telefone</label>
-                    <input type="text" class="form-control" id="phone" name="phone" 
-                           value="<?php echo htmlspecialchars($data['phone'] ?? ''); ?>">
+                    <input type="text" class="form-control" id="phone" name="phone">
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="address" class="form-label">Endereço</label>
-                    <input type="text" class="form-control" id="address" name="address" 
-                           value="<?php echo htmlspecialchars($data['address'] ?? ''); ?>">
+                    <input type="text" class="form-control" id="address" name="address">
                 </div>
             </div>
         </div>
@@ -63,13 +59,11 @@
         <div class="card-body">
             <div class="mb-3">
                 <label for="objective" class="form-label">Objetivo Profissional</label>
-                <textarea class="form-control" id="objective" name="objective" rows="4" 
-                          placeholder="Descreva seu objetivo profissional..."><?php echo htmlspecialchars($data['objective'] ?? ''); ?></textarea>
+                <textarea class="form-control" id="objective" name="objective" rows="4" placeholder="Descreva seu objetivo profissional..."></textarea>
             </div>
             <div class="mb-3">
                 <label for="experience" class="form-label">Experiência Profissional</label>
-                <textarea class="form-control" id="experience" name="experience" rows="4" 
-                          placeholder="Descreva suas experiências profissionais..."><?php echo htmlspecialchars($data['experience'] ?? ''); ?></textarea>
+                <textarea class="form-control" id="experience" name="experience" rows="4" placeholder="Descreva suas experiências profissionais..."></textarea>
             </div>
         </div>
     </div>
@@ -82,18 +76,15 @@
         <div class="card-body">
             <div class="mb-3">
                 <label for="education" class="form-label">Formação Acadêmica</label>
-                <textarea class="form-control" id="education" name="education" rows="4" 
-                          placeholder="Descreva sua formação acadêmica..."><?php echo htmlspecialchars($data['education'] ?? ''); ?></textarea>
+                <textarea class="form-control" id="education" name="education" rows="4" placeholder="Descreva sua formação acadêmica..."></textarea>
             </div>
             <div class="mb-3">
                 <label for="skills" class="form-label">Habilidades</label>
-                <textarea class="form-control" id="skills" name="skills" rows="4" 
-                          placeholder="Liste suas habilidades..."><?php echo htmlspecialchars($data['skills'] ?? ''); ?></textarea>
+                <textarea class="form-control" id="skills" name="skills" rows="4" placeholder="Liste suas habilidades..."></textarea>
             </div>
             <div class="mb-3">
                 <label for="languages" class="form-label">Idiomas</label>
-                <textarea class="form-control" id="languages" name="languages" rows="3" 
-                          placeholder="Liste os idiomas que você fala..."><?php echo htmlspecialchars($data['languages'] ?? ''); ?></textarea>
+                <textarea class="form-control" id="languages" name="languages" rows="3" placeholder="Liste os idiomas que você fala..."></textarea>
             </div>
         </div>
     </div>

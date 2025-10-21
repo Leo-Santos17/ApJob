@@ -68,6 +68,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 <?php include 'includes/form.php'; ?>
                 
+                <!--Gemini-->
+                <form action="gemini.php" method="POST">
+                    <input type="text" hidden name="languages">
+                    <input type="text" hidden name="skills">
+                    <input type="text" hidden name="education">
+                    <input type="text" hidden name="experience">
+                    <input type="text" hidden name="objective">
+                    <div class="card">
+                        <button type="submit" class="btn btn-primary btn-lg me-2" id="correctionGemini">GEMINI</button>
+                    </div>
+                </form>
                 <?php if ($generated): ?>
                     <div class="mt-5">
                         <h2 class="mb-4">Pré-visualização do Currículo</h2>
@@ -82,5 +93,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/loadLocal.js"></script>
+    <script>
+        carregarTexto()
+        eventos()
+    </script>
 </body>
 </html>

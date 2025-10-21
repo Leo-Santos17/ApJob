@@ -128,53 +128,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Auto-save dos dados do formulário no sessionStorage
-    function loadSavedData() {
-        formFields.forEach(field => {
-            const savedValue = sessionStorage.getItem(`resume_${field}`);
-            if (savedValue) {
-                const element = document.getElementById(field);
-                if (element) {
-                    element.value = savedValue;
-                }
-            }
-        });
-        
-        const savedTemplate = sessionStorage.getItem('resume_template');
-        if (savedTemplate) {
-            const templateRadio = document.getElementById(savedTemplate);
-            if (templateRadio) {
-                templateRadio.checked = true;
-                checkTemplateSelection();
-                syncPdfForm();
-            }
-        }
-    }
-    
-    function autoSave() {
-        formFields.forEach(field => {
-            const element = document.getElementById(field);
-            if (element) {
-                element.addEventListener('input', function() {
-                    sessionStorage.setItem(`resume_${field}`, this.value);
-                    syncPdfForm();
-                });
-            }
-        });
-        
-        templateRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                if (this.checked) {
-                    sessionStorage.setItem('resume_template', this.value);
-                    syncPdfForm();
-                }
-            });
-        });
-    }
-    
-    loadSavedData();
-    autoSave();
-    
     window.clearSavedData = function() {
         if (confirm('Tem certeza que deseja limpar todos os dados salvos?')) {
             formFields.forEach(field => {
