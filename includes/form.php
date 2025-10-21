@@ -98,25 +98,3 @@
         </div>
     </div>
 </form>
-
-<!-- Formulário Separado para Download do PDF -->
-<form method="POST" action="" id="pdfForm" class="mt-3">
-    <input type="hidden" name="name" value="<?php echo htmlspecialchars($data['name'] ?? ''); ?>">
-    <input type="hidden" name="email" value="<?php echo htmlspecialchars($data['email'] ?? ''); ?>">
-    <input type="hidden" name="phone" value="<?php echo htmlspecialchars($data['phone'] ?? ''); ?>">
-    <input type="hidden" name="address" value="<?php echo htmlspecialchars($data['address'] ?? ''); ?>">
-    <input type="hidden" name="objective" value="<?php echo htmlspecialchars($data['objective'] ?? ''); ?>">
-    <input type="hidden" name="education" value="<?php echo htmlspecialchars($data['education'] ?? ''); ?>">
-    <input type="hidden" name="experience" value="<?php echo htmlspecialchars($data['experience'] ?? ''); ?>">
-    <input type="hidden" name="skills" value="<?php echo htmlspecialchars($data['skills'] ?? ''); ?>">
-    <input type="hidden" name="languages" value="<?php echo htmlspecialchars($data['languages'] ?? ''); ?>">
-    <input type="hidden" name="template" value="<?php echo htmlspecialchars($selected_template ?? ''); ?>">
-    <input type="hidden" name="generate_pdf" value="1">
-    <div class="card">
-        <div class="card-body text-center">
-            <button type="submit" class="btn btn-success btn-lg" id="downloadButton" <?php echo !$generated ? 'disabled' : ''; ?>>
-                <i class="bi bi-download"></i> Baixar PDF
-            </button>
-        </div>
-    </div>
-</form>

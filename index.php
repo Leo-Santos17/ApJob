@@ -54,12 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="Main">
-        <h1>Gerador de Currículo</h1>
-        <h2>Está em busca do emprego dos seus sonhos? 
-            <p>Nosso gerador de currículos online é rápido, fácil de usar e totalmente gratuito.</h2>
-        <button onclick="document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' })" type="submit" class="btn btn-success btn-lg">Iniciar</button>
-    </div>
+    <?php include 'includes/welcomepage.php';?>
     
     <div class="container mt-5" id="sobre">
         <div class="row">
@@ -68,17 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 <?php include 'includes/form.php'; ?>
                 
-                <!--Gemini-->
-                <form action="gemini.php" method="POST">
-                    <input type="text" hidden name="languages">
-                    <input type="text" hidden name="skills">
-                    <input type="text" hidden name="education">
-                    <input type="text" hidden name="experience">
-                    <input type="text" hidden name="objective">
-                    <div class="card">
-                        <button type="submit" class="btn btn-primary btn-lg me-2" id="correctionGemini">GEMINI</button>
-                    </div>
-                </form>
+                <?php include 'includes/baixar.php';?>
+
+                <?php include 'includes/correcao.php';?>
+                
                 <?php if ($generated): ?>
                     <div class="mt-5">
                         <h2 class="mb-4">Pré-visualização do Currículo</h2>
