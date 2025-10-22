@@ -2,10 +2,9 @@
 
 class Gemini
 {
-    public $api_key = "AIzaSyCBky2VwYbk09mu9RBFORuqAJDy-5WrYj8";
     public $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
-    public function gerar_resposta($prompt)
+    public function gerar_resposta($prompt, $api_key)
     {
         $data = array(
         "contents" => array(
@@ -30,7 +29,7 @@ class Gemini
 
         $headers = array(
             'Content-Type: application/json',
-            "x-goog-api-key: AIzaSyCBky2VwYbk09mu9RBFORuqAJDy-5WrYj8" // Aqui a variável $api_key é inserida no Header
+            "x-goog-api-key: $api_key" // Aqui a variável $api_key é inserida no Header
         );
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
