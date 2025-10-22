@@ -50,14 +50,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Sincroniza campos de texto em tempo real
-    formFields.forEach(field => {
-        const element = document.getElementById(field);
-        if (element) {
-            element.addEventListener('input', syncPdfForm);
-        }
-    });
-    
     // Verificação inicial
     checkTemplateSelection();
     syncPdfForm();
@@ -122,21 +114,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Event listener para o formulário de PDF
     if (pdfForm) {
         pdfForm.addEventListener('submit', function(e) {
+            carregarTexto();
             console.log('Enviando formulário de PDF', new FormData(this));
             downloadButton.classList.add('loading');
             downloadButton.disabled = true;
         });
     }
     
-    window.clearSavedData = function() {
-        if (confirm('Tem certeza que deseja limpar todos os dados salvos?')) {
-            formFields.forEach(field => {
-                sessionStorage.removeItem(`resume_${field}`);
-            });
-            sessionStorage.removeItem('resume_template');
-            location.reload();
-        }
-    };
     
     const textareas = document.querySelectorAll('textarea');
     textareas.forEach(textarea => {
@@ -157,20 +141,6 @@ document.addEventListener('DOMContentLoaded', function() {
             textarea.parentNode.appendChild(counter);
             updateCounter();
         }
-    });
-    
-    const smoothScrollLinks = document.querySelectorAll('a[href^="#"]');
-    smoothScrollLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
     });
     
     if (typeof bootstrap !== 'undefined') {
